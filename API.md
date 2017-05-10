@@ -1,8 +1,10 @@
 # Instance methods
 
+
+## constructor
 ```js
 // create a Task
-const myTimeoutTask = Task(function (resolve, reject) {
+const myTimeoutTask = Task(function (reject, resolve) {
   let timer = setTimeout(function () {
     resolve(42) // complete task succesfully with value '42' after 3s
   }, 3000)
@@ -130,7 +132,7 @@ main
 ```
 
 
-## Task.fetch(url)
+## Task.fetch(url) (browser only)
 Creates a task that makes a request on the specified url.
 It resolves with a Response object.
 
@@ -265,6 +267,18 @@ taskFromPromise
 // logs: 2
 ```
 
+## Task.flippedArgs
+Creates a task where the Task description has its arguments flipped (like promises)
+
+```js
+const task = Task.flippedArgs(function(resolve, reject) { 
+  resolve(42)
+})
+
+task
+  .fork(console.error, console.log)
+// logs: 42
+```
+
 
 # Task execution 
-
