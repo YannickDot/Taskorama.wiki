@@ -264,3 +264,7 @@ taskFromPromise
   .fork(console.error, console.log)
 // logs: 2
 ```
+
+
+# Task execution 
+
