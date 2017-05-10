@@ -1,4 +1,4 @@
-### Instance methods
+# Instance methods
 
 ```js
 // create a Task
@@ -13,7 +13,7 @@ const myTimeoutTask = Task(function (resolve, reject) {
 })
 ```
 
-#### .fork(errorEffect, successEffect)
+## .fork(errorEffect, successEffect)
 
 ```js
 myTimeoutTask
@@ -21,7 +21,7 @@ myTimeoutTask
 // logs : 42
 ```
 
-#### .run(successEffect)
+## .run(successEffect)
 `.run(myCb)` is an alias for `.fork(console.error, myCb)`
 
 ```js
@@ -30,7 +30,7 @@ myTimeoutTask
 // logs : 42
 ```
 
-#### .map()
+## .map()
 
 ```js
 myTimeoutTask
@@ -40,7 +40,7 @@ myTimeoutTask
 ```
 
 
-#### .ap()
+## .ap()
 
 ```js
 Task.of(x => x * 2)
@@ -50,7 +50,7 @@ Task.of(x => x * 2)
 ```
 
 
-#### .chain() / .flatMap()
+## .chain() / .flatMap()
 
 ```js
 myTimeoutTask
@@ -60,7 +60,7 @@ myTimeoutTask
 // logs: 85
 ```
 
-#### .then()
+## .then()
 
 ```js
 myTimeoutTask
@@ -70,7 +70,7 @@ myTimeoutTask
 // logs: 85
 ```
 
-#### .catch()
+## .catch()
 
 ```js
 myTimeoutTask
@@ -84,9 +84,9 @@ myTimeoutTask
 ```
 
 
-### Static methods
+# Static methods
 
-#### Task.of / Task.resolve
+## Task.of / Task.resolve
 Creates a task that completes immediately with the passed value.
 
 ```js
@@ -95,7 +95,7 @@ task.fork(console.error, console.log)
 // logs: 200
 ```
 
-#### Task.reject
+## Task.reject
 Creates a task that rejects immediately with the passed value.
 
 ```js
@@ -104,7 +104,7 @@ task.fork(console.error, console.log)
 // logs error: 404
 ```
 
-#### Task.do(* generatorFn)
+## Task.do(* generatorFn)
 Using JavaScript's generators to introduce a synchronous-looking syntax for chaining Tasks.
 This is inspired by Async/Await for Promises and Haskell's do notation for Monads.
 
@@ -130,7 +130,7 @@ main
 ```
 
 
-#### Task.fetch(url)
+## Task.fetch(url)
 Creates a task that makes a request on the specified url.
 It resolves with a Response object.
 
@@ -154,7 +154,7 @@ Any inflight request can be cancelled like this :
 runningRequest.cancel()
 ```
 
-#### Task.wait
+## Task.wait
 Creates a task that completes after a certain duration (first argument).
 It resolves with the value passed as second argument.
 
@@ -170,7 +170,7 @@ execTimeout.cancel()
 // the timeout is cancelled.
 ```
 
-#### Task.all(array)
+## Task.all(array)
 Creates a task that completes when all the tasks in the array are completed.
 It resolves with an array containing each value of each task of the array.
 If any of them rejects, the returned task rejects with the rejection reason.
@@ -192,7 +192,7 @@ tasksAll
 // logs: ['one', 'two', 'three', 'four'] - after 4s
 ```
 
-#### Task.race
+## Task.race
 Creates a task that is fulfilled or rejected as soon as a task in the array is fulfilled or rejected.
 
 If it is cancelled, it cancels all the tasks in the array as well.
@@ -212,7 +212,7 @@ tasksRace
 // logs: 'three' - after 1s
 ```
 
-#### Task.sequence
+## Task.sequence
 Creates a task from an array of tasks, and run them in order.
 It resolves with an array containing the results of the execution of every task in the array in their initial order.
 
@@ -232,7 +232,7 @@ tasksSequence
 // logs: ['one', 'two', 'three'] - after 6s
 ```
 
-#### Task.parallel
+## Task.parallel
 Creates a task from an array of tasks, and run them concurrently.
 It resolves with an array containing the results of the execution of every task in the array in their order of completion.
 
@@ -252,7 +252,7 @@ tasksParallel
 // logs: ['three', 'one', 'two'] - after 3s
 ```
 
-#### Task.fromPromise
+## Task.fromPromise
 Creates a task from an existing Promise.
 Such a task cannot be cancelled because a Promise is not cancellable.
 
