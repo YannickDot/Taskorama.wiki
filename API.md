@@ -282,3 +282,54 @@ task
 
 
 # Task execution 
+
+When you execute a Task using `.fork` or `.run`, it returns a TaskExecution object which has the following methods :
+
+## .cancel()
+Cancels the Task execution.
+
+```js
+const afterSleep = () => console.log("I feel great!")
+const sleep = Task.wait(1000)
+
+const execution = sleep.run(afterSleep)
+
+execution.cancel() 
+// The task is cancelled and `afterSleep` is never called.
+```
+
+
+## .inspect() 
+Inspects the execution of a Task (this method is synchronous)
+
+```js
+const afterSleep = () => console.log("I feel great!")
+const sleep = Task.wait(3000, 'Wake up!')
+
+const execution = sleep.run(afterSleep)
+
+setTimeout(() => {
+  execution.inspect() // returns { status: 'pending', value: undefined }
+}, 1000)
+
+setTimeout(() => {
+  execution.inspect() // returns { status: 'resolved', value: 'Wake up!' }
+}, 4000)
+```
+
+```js
+const afterSleep = () => console.log("I feel great!")
+const sleep = Task.wait(1000)
+
+const execution = sleep.run(afterSleep)
+
+execution.cancel() 
+execution.inspect() // returns { status: 'cancelled', value: undefined }
+```
+
+```js
+const rejectedTask = Task.reject('Boo')
+const execution = rejectedTask.fork(console.log, console.log)
+
+execution.inspect() // returns { status: 'rejected', reason: 'Boo' }
+```
