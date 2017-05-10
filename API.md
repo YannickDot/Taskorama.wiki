@@ -302,6 +302,8 @@ execution.cancel()
 ## .inspect() 
 Inspects the execution of a Task (this method is synchronous)
 
+
+### Pending
 ```js
 const afterSleep = () => console.log("I feel great!")
 const sleep = Task.wait(3000, 'Wake up!')
@@ -311,11 +313,9 @@ const execution = sleep.run(afterSleep)
 setTimeout(() => {
   execution.inspect() // returns { status: 'pending', value: undefined }
 }, 1000)
-
-setTimeout(() => {
-  execution.inspect() // returns { status: 'resolved', value: 'Wake up!' }
-}, 4000)
 ```
+
+### Cancelled
 
 ```js
 const afterSleep = () => console.log("I feel great!")
@@ -327,9 +327,25 @@ execution.cancel()
 execution.inspect() // returns { status: 'cancelled', value: undefined }
 ```
 
+### Resolved
+
+```js
+const resolvedTask = Task.of('Done!')
+const execution = resolvedTask(console.log, console.log)
+
+execution.inspect() // returns { status: 'resolved', value: 'Done!' }
+
+```
+
+### Rejected
+
 ```js
 const rejectedTask = Task.reject('Boo')
 const execution = rejectedTask.fork(console.log, console.log)
 
 execution.inspect() // returns { status: 'rejected', reason: 'Boo' }
-```
+
+```
+
+
+😉
