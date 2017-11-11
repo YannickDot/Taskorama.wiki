@@ -156,6 +156,49 @@ Any inflight request can be cancelled like this :
 runningRequest.cancel()
 ```
 
+## Task.runInWorker 
+
+Creates a task that run code inside a WebWorker and resolves/rejects with the result from the worker.
+
+```js
+const workerTask = Task.runInWorker(
+  done => {
+    // Inside a new web worker!
+    const msg = 'Hello from a worker!'
+    
+    // Call done to end worker and send result to main thread
+    done(msg)
+  }
+)
+
+workerTask.fork(console.error, console.log)
+// logs : 'Hello from a worker!'
+```
+
+You can pass variables from 
+You can even run tasks inside a WebWorker, taskorama is available in the worker scope : 
+
+```js
+const url = 'https://jsonplaceholder.typicode.com/photos'
+
+const workerTask = Task.runInWorker(
+  done => {
+    // 'taskorama' is available in the worker!
+    taskorama.fetch(url)
+      .map(res => res.json())
+      .map(json => ({ action: 'UPDATE_PHOTO_LIST', payload: json }))
+      .run(result => {
+        // call 'done()' to terminate the worker and send a message to the main thread
+        done(result)
+      })
+  },
+  { url: url, duration: 1000 } // passing two variables to the worker
+)
+
+workerTask.fork(console.error, console.log)
+// logs : { action: 'UPDATE_PHOTO_LIST', payload: ... }
+```
+
 ## Task.wait
 Creates a task that completes after a certain duration (first argument).
 It resolves with the value passed as second argument.
